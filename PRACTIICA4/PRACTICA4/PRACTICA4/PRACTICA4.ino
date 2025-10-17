@@ -1,0 +1,44 @@
+#include<WiFi.h>
+const char* ssid="informatica7";
+const char* password="Info_@@7";
+WiFiServer serve(12345);
+WiFiClient cliente;
+//192.168.16.216
+void setup() {
+
+Serial.begin(115200);
+WiFi.begin(ssid,password);
+while( WiFi.status()!= WL_CONNECTED){
+delay(1000);
+Serial.println("Conectandose..........");
+
+}
+Serial.println("cliente conectado");
+Serial.println(WiFi.localIP());
+serve.begin();
+}
+
+void loop() {
+int r = random(0,255);
+int g = random(0,255);
+int b = random(0,255);
+String colores =String(r)+"-"+String(g)+"-"+String(b);
+//WiFiClient cliente = serve.available();
+if(!cliente || !cliente.connected()) {
+  cliente = serve.available();
+}
+//if(cliente){
+
+cliente.println(r);
+Serial.println(r);
+   delay(500);
+
+  // }
+   
+  
+  
+ 
+  
+
+
+}
